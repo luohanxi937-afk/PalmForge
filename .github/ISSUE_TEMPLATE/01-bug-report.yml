@@ -1,0 +1,60 @@
+name: Bug report
+description: 报告可复现的 PalmForge 问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先搜索已有 Issue。不要提交 API 密钥、私有地址、个人文件或未脱敏日志。
+        Termux 软件包本身的问题应提交到 termux/termux-packages。
+  - type: input
+    id: version
+    attributes:
+      label: PalmForge 版本
+      placeholder: 例如 0.3.0-alpha.2
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备与 Android
+      placeholder: 设备型号、Android 版本、ARM64
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: API 类型与模型
+      description: 只写服务类型和模型 ID，不要填写密钥或私有 URL。
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题
+      description: 说明实际结果、期望结果和出现频率。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开……
+        2. 选择……
+        3. 发送……
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏日志或截图
+      description: 删除密钥、Token、账户信息、私有地址和文件内容。
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: 确认
+      options:
+        - label: 我已确认内容中没有任何 API 密钥或私人数据。
+          required: true

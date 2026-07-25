@@ -1,0 +1,44 @@
+PalmForge
+
+This product contains modified source code from Termux app:
+https://github.com/termux/termux-app
+
+This product includes a Termux ARM64 runtime assembled from Termux packages:
+https://github.com/termux/termux-packages
+
+This product includes Codex CLI binaries from Codex Termux, which derives from
+OpenAI Codex. The required Codex notice is preserved verbatim in:
+LICENSES/Codex-NOTICE.txt
+
+This product includes CommonMark Java 0.13.0 and its GFM strikethrough
+extension.
+Copyright (c) 2015-2016, Atlassian Pty Ltd
+Its BSD-2-Clause terms are reproduced in:
+LICENSES/CommonMark-BSD-2-Clause.txt
+
+Apache Commons IO
+Copyright 2002-2016 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+
+The Apache Commons IO license and upstream NOTICE are preserved verbatim in:
+LICENSES/Commons-IO-LICENSE.txt
+LICENSES/Commons-IO-NOTICE.txt
+
+This product includes Animal Sniffer annotations 1.14.
+Copyright (c) 2008 Kohsuke Kawaguchi and codehaus.org.
+Its MIT terms are reproduced in:
+LICENSES/Animal-Sniffer-MIT.txt
+
+This product includes the GuardedBy, Immutable, and NotThreadSafe annotations
+distributed in JSR305 1.3.9.
+Copyright (c) 2005 Brian Goetz
+Licensed under the Creative Commons Attribution 2.5 License.
+Source attribution: http://www.jcip.net
+The attribution summary and complete license text are reproduced in:
+LICENSES/JSR305-1.3.9-ATTRIBUTION.txt
+LICENSES/Creative-Commons-Attribution-2.5.txt
+
+PalmForge is an independent community project. It is not affiliated with,
+endorsed by, or supported by OpenAI or the Termux maintainers.

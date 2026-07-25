@@ -1,0 +1,14 @@
+#!/data/data/app.pforge/files/usr/bin/sh
+set -eu
+
+export HOME=/data/data/app.pforge/files/home
+export PREFIX=/data/data/app.pforge/files/usr
+export PATH="$PREFIX/bin:$PATH"
+
+mkdir -p "$HOME/.codex" "$HOME/workspace"
+if [ ! -f "$HOME/.codex/config.toml" ]; then
+  printf '\n请先在 PalmForge 右上角完成 API 配置。\n\n'
+  exec "$PREFIX/bin/bash" -l
+fi
+cd "$HOME/workspace"
+exec "$PREFIX/bin/codex" --no-alt-screen "$@"

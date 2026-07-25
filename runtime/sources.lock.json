@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "application": {
+    "name": "PalmForge",
+    "packageName": "app.pforge",
+    "upstreamPackageName": "com.termux"
+  },
+  "termuxApp": {
+    "repository": "https://github.com/termux/termux-app",
+    "commit": "3df69d1da197dd9bd71a3bafd902dffd720576b4",
+    "license": "GPL-3.0-only"
+  },
+  "termuxBootstrap": {
+    "version": "2026.02.12-r1+apt.android-7",
+    "architecture": "aarch64",
+    "repository": "https://github.com/termux/termux-packages",
+    "tag": "bootstrap-2026.02.12-r1+apt.android-7",
+    "commit": "4f7f86a4159a3f1b90ab839f8cd9be8c301138a5",
+    "licenseManifest": "docs/DEPENDENCY_SOURCES.md",
+    "url": "https://github.com/termux/termux-packages/releases/download/bootstrap-2026.02.12-r1%2Bapt.android-7/bootstrap-aarch64.zip",
+    "sha256": "ea2aeba8819e517db711f8c32369e89e7c52cee73e07930ff91185e1ab93f4f3"
+  },
+  "codexTermux": {
+    "repository": "https://github.com/DioNanos/codex-termux",
+    "tag": "v0.144.4",
+    "commit": "8e0bb6cbcaa566d717a7f1b279780fe37632fe25",
+    "license": "Apache-2.0",
+    "url": "https://github.com/DioNanos/codex-termux/releases/download/v0.144.4/mmmbuto-codex-cli-termux-0.144.4.tgz",
+    "sha256": "2743de31ba25637c72c366adbc12f57a6c2f1647b3c250ecb78ad54baa559bd8"
+  }
+}

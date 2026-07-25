@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Audit repository
+        run: python scripts/check_repository.py
+      - name: Check whitespace
+        run: git diff-tree --check --no-commit-id --root -r HEAD
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Cache pinned runtime downloads
+        uses: actions/cache@v5
+        with:
+          path: .cache/runtime
+          key: palmforge-runtime-${{ runner.os }}-${{ hashFiles('runtime/sources.lock.json') }}
+      - name: Install Android components
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865"
+      - name: Build and verify runtime
+        run: python scripts/prepare_bootstrap.py
+      - name: Run unit tests
+        run: ./gradlew test
+      - name: Build ARM64 debug APK
+        run: ./gradlew :app:assembleDebug
+      - name: Audit debug APK
+        run: python scripts/check_apk.py app/build/outputs/apk/debug/*.apk --bootstrap app/src/main/cpp/bootstrap-aarch64.zip
+      - name: Upload non-release test APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: PalmForge-debug-arm64
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F7F7F5">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PalmForge API &#x914D;&#x7F6E;" android:textColor="#171717" android:textSize="24sp" android:textStyle="bold"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="&#x63A5;&#x53E3;&#x5FC5;&#x987B;&#x652F;&#x6301; OpenAI Responses API&#xFF1B;&#x5BC6;&#x94A5;&#x4EC5;&#x4FDD;&#x5B58;&#x5728;&#x5E94;&#x7528;&#x79C1;&#x6709;&#x76EE;&#x5F55;&#x3002;" android:textColor="#666666" android:textSize="13sp"/>
+    <TextView style="@style/CodexFieldLabel" android:text="Base URL"/>
+    <EditText android:id="@+id/codex_base_url" style="@style/CodexField" android:hint="https://api.example.com/v1" android:inputType="textUri"/>
+    <CheckBox android:id="@+id/codex_allow_insecure_http" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="&#x5141;&#x8BB8;&#x975E;&#x672C;&#x673A; HTTP&#xFF08;&#x5BC6;&#x94A5;&#x53EF;&#x80FD;&#x88AB;&#x7A83;&#x53D6;&#xFF09;" android:textColor="#8A3324" android:textSize="13sp"/>
+    <TextView style="@style/CodexFieldLabel" android:text="&#x6A21;&#x578B;&#x540D;&#x79F0;"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+      <AutoCompleteTextView android:id="@+id/codex_model" style="@style/CodexField" android:layout_width="0dp" android:layout_weight="1" android:hint="&#x6A21;&#x578B; ID" android:inputType="text" android:completionThreshold="0"/>
+      <TextView android:id="@+id/codex_fetch_models" android:layout_width="112dp" android:layout_height="52dp" android:layout_marginStart="10dp" android:background="@drawable/codex_config_save_button" android:clickable="true" android:focusable="true" android:gravity="center" android:text="&#x62C9;&#x53D6;&#x6A21;&#x578B;" android:textColor="#FFFFFF" android:textSize="14sp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/codex_model_fetch_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:textColor="#777777" android:textSize="12sp"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="&#x652F;&#x6301; GET /models&#xFF1B;&#x65E0;&#x6CD5;&#x62C9;&#x53D6;&#x65F6;&#x53EF;&#x624B;&#x52A8;&#x8F93;&#x5165;&#x6A21;&#x578B; ID&#x3002;" android:textColor="#777777" android:textSize="12sp"/>
+    <TextView style="@style/CodexFieldLabel" android:text="&#x9274;&#x6743;&#x65B9;&#x5F0F;"/>
+    <Spinner android:id="@+id/codex_auth_mode" android:layout_width="match_parent" android:layout_height="52dp" android:background="#FFFFFF"/>
+    <EditText android:id="@+id/codex_header_name" style="@style/CodexField" android:layout_marginTop="10dp" android:hint="&#x8BF7;&#x6C42;&#x5934;&#x540D;&#x79F0;&#xFF0C;&#x4F8B;&#x5982; x-api-key"/>
+    <TextView style="@style/CodexFieldLabel" android:text="API Key / Token"/>
+    <EditText android:id="@+id/codex_api_key" style="@style/CodexField" android:hint="&#x652F;&#x6301;&#x4EFB;&#x610F;&#x683C;&#x5F0F;&#xFF0C;&#x4E5F;&#x53EF;&#x4EE5;&#x7559;&#x7A7A;" android:importantForAutofill="noExcludeDescendants" android:inputType="textPassword" android:saveEnabled="false"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:gravity="end" android:orientation="horizontal">
+      <TextView android:id="@+id/codex_cancel" android:layout_width="88dp" android:layout_height="48dp" android:background="@drawable/codex_config_cancel_button" android:clickable="true" android:focusable="true" android:gravity="center" android:text="&#x53D6;&#x6D88;" android:textColor="#353535" android:textSize="15sp"/>
+      <TextView android:id="@+id/codex_save" android:layout_width="112dp" android:layout_height="48dp" android:layout_marginStart="12dp" android:background="@drawable/codex_config_save_button" android:clickable="true" android:focusable="true" android:gravity="center" android:text="&#x4FDD;&#x5B58;&#x914D;&#x7F6E;" android:textColor="#FFFFFF" android:textSize="15sp"/>
+    </LinearLayout>
+  </LinearLayout>
+</ScrollView>

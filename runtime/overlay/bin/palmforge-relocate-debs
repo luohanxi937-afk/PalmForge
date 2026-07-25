@@ -1,0 +1,77 @@
+#!/data/data/app.pforge/files/usr/bin/bash
+set -euo pipefail
+
+export LC_ALL=C
+readonly OLD_PACKAGE="com.termux"
+readonly NEW_PACKAGE="app.pforge"
+readonly OLD_DATA_DIR="/data/data/$OLD_PACKAGE"
+readonly NEW_DATA_DIR="/data/data/$NEW_PACKAGE"
+readonly TEMP_ROOT="${TMPDIR:-$NEW_DATA_DIR/files/usr/tmp}"
+
+relocate_package() {
+  local package_file="$1"
+  local work_dir root_dir rebuilt_file
+
+  case "$package_file" in
+    *.deb) ;;
+    *) return 0 ;;
+  esac
+  [ -f "$package_file" ] || return 0
+
+  work_dir="$(mktemp -d "$TEMP_ROOT/palmforge-deb.XXXXXX")"
+  root_dir="$work_dir/root"
+  rebuilt_file="$work_dir/relocated.deb"
+
+  if ! dpkg-deb -R "$package_file" "$root_dir" >/dev/null; then
+    rm -rf "$work_dir"
+    return 1
+  fi
+
+  while IFS= read -r -d '' regular_file; do
+    file_mode="$(stat -c '%a' "$regular_file")"
+    sed -i \
+      -e "s|$OLD_DATA_DIR|$NEW_DATA_DIR|g" \
+      -e "s|$OLD_PACKAGE|$NEW_PACKAGE|g" "$regular_file"
+    chmod "$file_mode" "$regular_file"
+  done < <(grep -a -r -l -Z -e "$OLD_DATA_DIR" -e "$OLD_PACKAGE" "$root_dir" || true)
+
+  while IFS= read -r -d '' link_path; do
+    link_target="$(readlink "$link_path")"
+    relocated_target="${link_target//$OLD_DATA_DIR/$NEW_DATA_DIR}"
+    relocated_target="${relocated_target//$OLD_PACKAGE/$NEW_PACKAGE}"
+    if [ "$link_target" != "$relocated_target" ]; then
+      ln -snf "$relocated_target" "$link_path"
+    fi
+  done < <(find "$root_dir" -type l -lname "*$OLD_PACKAGE*" -print0)
+
+  while IFS= read -r -d '' old_path; do
+    parent_path="$(dirname "$old_path")"
+    old_name="$(basename "$old_path")"
+    new_name="${old_name//$OLD_PACKAGE/$NEW_PACKAGE}"
+    [ "$old_name" = "$new_name" ] || mv "$old_path" "$parent_path/$new_name"
+  done < <(find "$root_dir" -depth -name "*$OLD_PACKAGE*" -print0)
+
+  for maintainer_script in preinst postinst prerm postrm config; do
+    if [ -f "$root_dir/DEBIAN/$maintainer_script" ]; then
+      chmod 0755 "$root_dir/DEBIAN/$maintainer_script"
+    fi
+  done
+
+  if [ -f "$root_dir/DEBIAN/md5sums" ]; then
+    (
+      cd "$root_dir"
+      find . -type f ! -path './DEBIAN/*' -print0 \
+        | sort -z \
+        | xargs -0 md5sum \
+        | sed 's|  \./|  |'
+    ) > "$root_dir/DEBIAN/md5sums"
+  fi
+
+  dpkg-deb -b "$root_dir" "$rebuilt_file" >/dev/null
+  mv "$rebuilt_file" "$package_file"
+  rm -rf "$work_dir"
+}
+
+while IFS= read -r package_file; do
+  relocate_package "$package_file"
+done

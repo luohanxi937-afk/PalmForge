@@ -1,0 +1,2 @@
+DPkg::Pre-Install-Pkgs { "/data/data/app.pforge/files/usr/bin/palmforge-relocate-debs"; };
+DPkg::Tools::Options::/data/data/app.pforge/files/usr/bin/palmforge-relocate-debs::Version "1";
