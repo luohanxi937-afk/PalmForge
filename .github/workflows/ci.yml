@@ -60,7 +60,7 @@ jobs:
       - name: Audit debug APK
         run: python scripts/check_apk.py app/build/outputs/apk/debug/*.apk --bootstrap app/src/main/cpp/bootstrap-aarch64.zip
       - name: Upload non-release test APK
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: PalmForge-debug-arm64
           path: app/build/outputs/apk/debug/*.apk
