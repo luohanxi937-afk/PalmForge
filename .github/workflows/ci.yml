@@ -45,7 +45,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Cache pinned runtime downloads
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: .cache/runtime
           key: palmforge-runtime-${{ runner.os }}-${{ hashFiles('runtime/sources.lock.json') }}
